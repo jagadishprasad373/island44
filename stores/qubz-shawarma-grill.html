@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qubz Shawarma and Grill | Drive-In Island 44</title>
+<meta name="description" content="Qubz Shawarma and Grill at Drive-In Island 44: Shawarma rolls, grills, and Middle Eastern combos, fresh off the spit. Browse the digital menu.">
+<meta name="theme-color" content="#15111f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315111f'/%3E%3Crect x='10' y='16' width='44' height='28' rx='3' fill='%23271f3f' stroke='%23ff8a3d' stroke-width='2'/%3E%3Ccircle cx='32' cy='30' r='9' fill='%23ff8a3d'/%3E%3Ctext x='32' y='58' font-family='Georgia,serif' font-size='12' fill='%23ff8a3d' text-anchor='middle'%3E44%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Drive-In Island 44 home">
+      <span class="brand-mark" aria-hidden="true">44</span>
+      <span class="brand-name">ISLAND&nbsp;44</span>
+    </a>
+    <a class="back-link" href="../index.html">&larr; Back to Island 44</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="store-header">
+    <div class="store-hero-photo">Photo slot. Qubz Shawarma and Grill storefront or logo.</div>
+    <h1 class="store-title">Qubz Shawarma and Grill</h1>
+    <p class="store-desc">Shawarma rolls, grills, and Middle Eastern combos, fresh off the spit.</p>
+  </section>
+
+  <section class="section">
+    <div class="ig-box">
+      <p>📸 Follow Qubz Shawarma and Grill for daily specials and behind-the-scenes moments.</p>
+      <!-- DEPLOY STEP: replace # with the store's real Instagram link, or remove this box if it has none -->
+      <a class="pill-btn btn-accent" href="#" target="_blank" rel="noopener">Follow on Instagram</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-title">🔥 Best Sellers</p>
+    <div class="best-grid">
+      <div class="best-card">
+        <div class="best-photo">Photo</div>
+        <span class="best-name">Chicken Kebab Skewers</span>
+        <span class="best-price">₹229</span>
+      </div>
+      <div class="best-card">
+        <div class="best-photo">Photo</div>
+        <span class="best-name">Chicken Shawarma Roll</span>
+        <span class="best-price">₹169</span>
+      </div>
+      <div class="best-card">
+        <div class="best-photo">Photo</div>
+        <span class="best-name">Mixed Grill Platter</span>
+        <span class="best-price">₹449</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-title">🍽️ Digital Menu</p>
+    <div class="menu-toolbar">
+      <label class="menu-search">
+        <span class="sr-only" style="position:absolute;left:-9999px">Search this menu</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input type="search" id="menuSearch" placeholder="Search this menu">
+      </label>
+      <div class="menu-filters" id="menuFilters" role="group" aria-label="Menu categories"></div>
+    </div>
+    <ul class="menu-list" id="menuList"></ul>
+    <p class="menu-empty" id="menuEmpty" hidden>No items match your search.</p>
+  </section>
+
+</main>
+
+<div class="back-bottom">
+  <a href="../index.html">&larr; Back to Island 44</a>
+</div>
+
+<footer class="footer">Drive-In Island 44. Prices and availability are set by each store and may change.</footer>
+
+<script type="application/json" id="menuData">
+[
+  {
+    "name": "Hummus with Pita",
+    "category": "Starters",
+    "price": "₹149",
+    "desc": "Creamy hummus served with warm pita bread.",
+    "veg": true
+  },
+  {
+    "name": "Chicken Kebab Skewers",
+    "category": "Starters",
+    "price": "₹229",
+    "desc": "Grilled chicken skewers with house spice rub.",
+    "veg": false,
+    "spicy": true,
+    "best": true
+  },
+  {
+    "name": "Chicken Shawarma Roll",
+    "category": "Shawarma",
+    "price": "₹169",
+    "desc": "Spit-roasted chicken wrapped with garlic sauce and pickles.",
+    "veg": false,
+    "best": true,
+    "spicy": true
+  },
+  {
+    "name": "Paneer Shawarma Roll",
+    "category": "Shawarma",
+    "price": "₹159",
+    "desc": "Grilled paneer wrapped with garlic sauce and pickles.",
+    "veg": true
+  },
+  {
+    "name": "Mixed Grill Platter",
+    "category": "Grills",
+    "price": "₹449",
+    "desc": "A generous mix of grilled chicken, kebab, and sides.",
+    "veg": false,
+    "best": true
+  },
+  {
+    "name": "Falafel Plate",
+    "category": "Grills",
+    "price": "₹199",
+    "desc": "Crisp falafel served with hummus and salad.",
+    "veg": true
+  },
+  {
+    "name": "Qubz Combo for Two",
+    "category": "Combos",
+    "price": "₹599",
+    "desc": "Two shawarma rolls, grill bites, and two drinks.",
+    "veg": false
+  },
+  {
+    "name": "Mint Lemonade",
+    "category": "Drinks",
+    "price": "₹89",
+    "desc": "Fresh mint and lemon, chilled.",
+    "veg": true
+  },
+  {
+    "name": "Ayran",
+    "category": "Drinks",
+    "price": "₹79",
+    "desc": "Traditional chilled yogurt drink.",
+    "veg": true
+  }
+]
+</script>
+<script src="../assets/menu.js"></script>
+</body>
+</html>
