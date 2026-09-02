@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>QR Code Admin — island44</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Top bar ---- */
+    .topbar {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-logo  { font-size: 1.4rem; font-weight: 800; letter-spacing: -.04em; }
+    .topbar-sub   { font-size: .8rem; color: var(--color-text-secondary); font-weight: 500; }
+    .topbar-sep   { flex: 1; }
+    .topbar-badge {
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 100px;
+      background: var(--color-accent-light); color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+    }
+
+    /* ---- Layout ---- */
+    .page {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    @media (min-width: 640px) {
+      .page { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ---- Panel ---- */
+    .panel {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .panel-title {
+      font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ---- Form ---- */
+    label { display: block; font-size: .83rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 5px; }
+
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%; padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: inherit; font-size: .9rem;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--color-accent); }
+    textarea { resize: vertical; min-height: 72px; font-size: .82rem; }
+    .field { display: flex; flex-direction: column; }
+
+    /* ---- Tabs ---- */
+    .tab-row {
+      display: flex; gap: 6px; padding: 4px;
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+    .tab-btn {
+      flex: 1; padding: 8px; border-radius: var(--radius-sm);
+      background: transparent; color: var(--color-text-secondary);
+      font-size: .82rem; font-weight: 600;
+      transition: background-color .12s, color .12s;
+    }
+    .tab-btn.active {
+      background: var(--color-surface); color: var(--color-text-primary);
+      box-shadow: 0 1px 4px var(--color-shadow);
+    }
+
+    /* ---- Notice ---- */
+    .notice {
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      font-size: .82rem; line-height: 1.45;
+      background: var(--color-accent-light); color: var(--color-accent);
+      border-left: 3px solid var(--color-accent);
+    }
+
+    /* ---- Generate button ---- */
+    .btn-generate {
+      width: 100%; padding: 14px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--color-accent); color: #fff;
+      font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-generate:hover { background: var(--color-accent-dark); }
+
+    /* ---- Preset chips ---- */
+    .preset-list { display: flex; flex-direction: column; gap: 8px; }
+    .preset-chip {
+      padding: 10px 14px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg); text-align: left;
+      color: var(--color-text-primary); font-size: .82rem; font-weight: 500;
+      cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .preset-chip:hover { border-color: var(--color-accent); background: var(--color-accent-light); }
+    .preset-chip strong { font-weight: 700; font-size: .88rem; }
+    .preset-chip .preset-url {
+      color: var(--color-text-secondary); font-size: .74rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+
+    /* ---- Options grid ---- */
+    .options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ---- QR output ---- */
+    .qr-panel { min-height: 300px; }
+    .qr-container {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 240px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      border: 1.5px dashed var(--color-border);
+      padding: 16px;
+    }
+    .qr-placeholder { text-align: center; color: var(--color-text-secondary); font-size: .85rem; }
+    .qr-placeholder .icon { font-size: 2.5rem; margin-bottom: 8px; }
+    #qr-output { display: flex; align-items: center; justify-content: center; }
+    #qr-output canvas, #qr-output img, #qr-output svg {
+      max-width: 100%; max-height: 260px; border-radius: var(--radius-sm);
+    }
+    .qr-meta { font-size: .78rem; color: var(--color-text-secondary); text-align: center; }
+
+    /* ---- Action buttons ---- */
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-action {
+      flex: 1; min-width: 110px; padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      color: var(--color-text-primary);
+      font-size: .82rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-action:hover { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-accent-light); }
+    .btn-action.primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+    .btn-action.primary:hover { background: var(--color-accent-dark); color: #fff; }
+
+    /* ---- Visit link ---- */
+    .visit-link {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: var(--radius-md);
+      background: var(--color-green-light); color: var(--color-green);
+      font-size: .82rem; font-weight: 600;
+      border: 1px solid var(--color-green);
+      text-decoration: none;
+    }
+    .visit-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center; padding: 20px;
+      color: var(--color-text-secondary); font-size: .75rem;
+      border-top: 1px solid var(--color-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="topbar">
+    <div>
+      <div class="topbar-logo">island44</div>
+      <div class="topbar-sub">QR Code Admin</div>
+    </div>
+    <div class="topbar-sep"></div>
+    <a href="index.html" class="topbar-badge" style="text-decoration:none;">View Location Page ↗</a>
+  </header>
+
+  <!-- ========== PAGE GRID ========== -->
+  <div class="page">
+
+    <!-- Left: Configuration -->
+    <div class="panel">
+      <div class="panel-title"><span>⚙️</span> QR Code Settings</div>
+
+      <!-- Mode tabs -->
+      <div>
+        <p style="font-size:.83rem;font-weight:600;color:var(--color-text-secondary);margin-bottom:8px;">Mode</p>
+        <div class="tab-row" role="tablist">
+          <button class="tab-btn active" role="tab" aria-selected="true"  data-mode="website" onclick="switchMode(this)">🌐 Via Website</button>
+          <button class="tab-btn"        role="tab" aria-selected="false" data-mode="direct"  onclick="switchMode(this)">📍 Direct Maps</button>
+        </div>
+        <p class="notice" id="mode-notice" style="margin-top:10px;">
+          <strong>Recommended:</strong> QR → Website → Google Maps.
+          Change destination later without reprinting the QR code.
+        </p>
+      </div>
+
+      <!-- URL / content -->
+      <div class="field">
+        <label for="qr-url">QR Code content (URL or text)</label>
+        <textarea id="qr-url" rows="3" spellcheck="false" placeholder="https://your-site.com/"></textarea>
+      </div>
+
+      <!-- Quick presets -->
+      <div>
+        <p style="font-size:.83rem;font-weight:600;color:var(--color-text-secondary);margin-bottom:8px;">Quick presets</p>
+        <div class="preset-list" id="preset-list"></div>
+      </div>
+
+      <!-- Options -->
+      <div class="options-row">
+        <div class="field">
+          <label for="qr-size">Size (px)</label>
+          <select id="qr-size">
+            <option value="160">160 px</option>
+            <option value="200">200 px</option>
+            <option value="256" selected>256 px</option>
+            <option value="320">320 px</option>
+            <option value="400">400 px</option>
+            <option value="500">500 px (print)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qr-ecl">Error correction</label>
+          <select id="qr-ecl">
+            <option value="L">L — 7%</option>
+            <option value="M" selected>M — 15%</option>
+            <option value="Q">Q — 25%</option>
+            <option value="H">H — 30%</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-generate" onclick="generateQR()">
+        <span>⚡</span> Generate QR Code
+      </button>
+
+      <a href="index.html" class="visit-link" target="_blank">
+        <span>📍</span> Preview location landing page ↗
+      </a>
+    </div>
+
+    <!-- Right: Preview + actions -->
+    <div class="panel qr-panel">
+      <div class="panel-title"><span>🔲</span> QR Code Preview</div>
+
+      <div class="qr-container">
+        <div id="qr-placeholder" class="qr-placeholder">
+          <div class="icon">🔲</div>
+          <p>Your QR code will appear here.</p>
+          <p style="margin-top:4px;font-size:.78rem;">Configure and tap Generate.</p>
+        </div>
+        <div id="qr-output" hidden></div>
+      </div>
+
+      <p class="qr-meta" id="qr-meta"></p>
+
+      <div class="action-row" id="action-row" hidden>
+        <button class="btn-action primary" onclick="downloadPNG()">⬇️ PNG</button>
+        <button class="btn-action"         onclick="downloadSVG()">📄 SVG</button>
+        <button class="btn-action"         onclick="printQR()">🖨️ Print</button>
+        <button class="btn-action"         onclick="copyDataURL()">📋 Copy</button>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+
+  <footer>
+    island44 Admin · QR code generated entirely in the browser · No data leaves your device.
+  </footer>
+
+  <!-- Local QR library bundle (qrcode@1.5.4 via browserify) -->
+  <script src="assets/js/qrcode-browser.js"></script>
+
+  <script>
+  /* ---------- Config ---------- */
+  var SITE_ORIGIN = (function() {
+    var p = window.location.pathname;
+    return window.location.origin + p.substring(0, p.lastIndexOf('/') + 1);
+  })();
+
+  var MAPS_URL =
+    'https://www.google.com/maps/dir//Tupran,+Telangana+502334/@17.8424755,78.4681804,2757m' +
+    '/data=!3m1!1e3!4m18!1m8!3m7!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0' +
+    '!2sTupran,+Telangana+502334!3b1!8m2!3d17.8411095!4d78.4771627!16s%2Fm%2F0gh6q1n' +
+    '!4m8!1m0!1m5!1m1!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0' +
+    '!2m2!1d78.4771627!2d17.8411095!3e9?entry=ttu' +
+    '&g_ep=EgoyMDI2MDgzMC4wIKXMDSoASAFQAw%3D%3D';
+
+  var PRESETS = {
+    website: [
+      { label: '🌐 Location Landing Page', url: SITE_ORIGIN, desc: 'Recommended — change destination anytime' }
+    ],
+    direct: [
+      { label: '📍 Google Maps Directions', url: MAPS_URL, desc: 'QR goes straight to Maps navigation' },
+      { label: '📌 Maps Place Search',
+        url: 'https://www.google.com/maps/place/Tupran,+Telangana+502334/@17.8411095,78.4771627,15z',
+        desc: 'Opens the place without a driving route' }
+    ]
+  };
+
+  var currentMode = 'website';
+  var lastSVG     = null;    // latest SVG string from qrcode lib
+  var lastCanvas  = null;    // canvas element for PNG download
+
+  /* ---------- Init ---------- */
+  function init() {
+    setMode('website');
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    var presets = PRESETS[mode];
+    if (presets && presets.length) document.getElementById('qr-url').value = presets[0].url;
+    document.getElementById('mode-notice').innerHTML = mode === 'website'
+      ? '<strong>Recommended:</strong> QR → Website → Google Maps. Change destination later without reprinting.'
+      : '<strong>Direct mode:</strong> QR → Google Maps. Destination is baked in — a new destination needs a new print.';
+    renderPresets(mode);
+  }
+
+  function switchMode(btn) {
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.remove('active'); b.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+    setMode(btn.dataset.mode);
+  }
+
+  function renderPresets(mode) {
+    var list = document.getElementById('preset-list');
+    list.innerHTML = '';
+    (PRESETS[mode] || []).forEach(function(p) {
+      var btn = document.createElement('button');
+      btn.className = 'preset-chip';
+      btn.innerHTML =
+        '<strong>' + esc(p.label) + '</strong>' +
+        '<span class="preset-url" title="' + esc(p.url) + '">' + esc(p.url) + '</span>';
+      btn.onclick = function() { document.getElementById('qr-url').value = p.url; };
+      list.appendChild(btn);
+    });
+  }
+
+  /* ---------- Generate ---------- */
+  function generateQR() {
+    var url = document.getElementById('qr-url').value.trim();
+    if (!url) { alert('Please enter a URL or text.'); return; }
+
+    var size = parseInt(document.getElementById('qr-size').value, 10) || 256;
+    var ecl  = document.getElementById('qr-ecl').value || 'M';
+
+    var QR = window.QRCodeLib;
+    if (!QR) { alert('QR library not loaded — please refresh the page.'); return; }
+
+    var output = document.getElementById('qr-output');
+    output.innerHTML = '';
+    lastSVG = null; lastCanvas = null;
+
+    /* ---- Canvas (PNG) ---- */
+    try {
+      var canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      QR.toCanvas(canvas, url, { errorCorrectionLevel: ecl, width: size, margin: 2 }, function(err) {
+        if (err) { showError(err); return; }
+        output.appendChild(canvas);
+        lastCanvas = canvas;
+        showOutput(url, size, ecl);
+      });
+    } catch(e) { showError(e); return; }
+
+    /* ---- SVG (background, for download) ---- */
+    try {
+      QR.toString(url, { errorCorrectionLevel: ecl, type: 'svg', width: size, margin: 2 }, function(err, svg) {
+        if (!err) lastSVG = svg;
+      });
+    } catch(e) { /* SVG optional */ }
+  }
+
+  function showError(err) {
+    var output = document.getElementById('qr-output');
+    output.innerHTML = '<p style="color:var(--color-accent);font-size:.85rem;text-align:center;padding:16px;">' +
+      '⚠️ ' + esc(err.message || String(err)) + '</p>';
+    output.hidden = false;
+    document.getElementById('qr-placeholder').hidden = true;
+  }
+
+  function showOutput(url, size, ecl) {
+    document.getElementById('qr-placeholder').hidden = true;
+    document.getElementById('qr-output').hidden = false;
+    document.getElementById('qr-meta').textContent =
+      size + ' × ' + size + ' px  ·  ECL: ' + ecl + '  ·  ' + url.length + ' chars';
+    document.getElementById('action-row').hidden = false;
+  }
+
+  /* ---------- Download PNG ---------- */
+  function downloadPNG() {
+    if (!lastCanvas) { alert('Generate a QR code first.'); return; }
+    var a = document.createElement('a');
+    a.download = 'qr-tupran-location.png';
+    a.href = lastCanvas.toDataURL('image/png');
+    a.click();
+  }
+
+  /* ---------- Download SVG ---------- */
+  function downloadSVG() {
+    if (!lastSVG) { alert('SVG not ready — generate first.'); return; }
+    var blob = new Blob([lastSVG], { type: 'image/svg+xml;charset=utf-8' });
+    var url  = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.download = 'qr-tupran-location.svg';
+    a.href = url;
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  /* ---------- Print ---------- */
+  function printQR() {
+    if (!lastCanvas) { alert('Generate a QR code first.'); return; }
+    var dataUrl = lastCanvas.toDataURL('image/png');
+    var url = document.getElementById('qr-url').value.trim();
+    var w = window.open('', '_blank', 'width=600,height=750');
+    w.document.write([
+      '<!DOCTYPE html><html><head><title>Print QR Code — Tupran Location</title><style>',
+      'body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;',
+      'font-family:system-ui,sans-serif;padding:40px;text-align:center;background:#fff;color:#111;}',
+      'img{width:300px;height:300px;display:block;margin:0 auto;}',
+      'h1{font-size:1.4rem;margin:0 0 24px;} p{margin:8px 0;font-size:14px;color:#555;}',
+      '.url{font-size:11px;color:#888;word-break:break-all;max-width:320px;margin:4px auto 0;}',
+      '@media print{body{justify-content:flex-start;padding:20px 40px;}}',
+      '</style></head><body>',
+      '<h1>📍 Tupran, Telangana 502334</h1>',
+      '<img src="' + dataUrl + '" alt="QR Code">',
+      '<p>Scan to get directions</p>',
+      '<p class="url">' + esc(url) + '</p>',
+      '<script>window.onload=function(){setTimeout(function(){window.print();},300);}<\/script>',
+      '</body></html>'
+    ].join(''));
+    w.document.close();
+  }
+
+  /* ---------- Copy data URL ---------- */
+  function copyDataURL() {
+    if (!lastCanvas) { alert('Generate a QR code first.'); return; }
+    if (!navigator.clipboard) { alert('Clipboard API not available in this browser.'); return; }
+    lastCanvas.toBlob(function(blob) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        .then(function() { showToast('Copied to clipboard ✓'); })
+        .catch(function() { alert('Could not copy — try Download PNG instead.'); });
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  function showToast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed', bottom:'28px', left:'50%', transform:'translateX(-50%)',
+      background:'#111', color:'#fff', padding:'10px 20px',
+      borderRadius:'100px', fontSize:'.85rem', fontWeight:'600',
+      zIndex:'9999', transition:'opacity .3s', opacity:'1'
+    });
+    document.body.appendChild(t);
+    setTimeout(function() { t.style.opacity='0'; setTimeout(function() { t.remove(); }, 350); }, 2000);
+  }
+
+  /* ---------- Utils ---------- */
+  function esc(s) {
+    return String(s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  /* ---------- Boot ---------- */
+  init();
+  </script>
+</body>
+</html>
