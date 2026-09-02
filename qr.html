@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code — Tupran Directions</title>
+<meta name="description" content="Generate, download and print the QR code that sends customers to the Tupran, Telangana directions page.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="page">
+  <div class="card">
+    <h1>QR Code</h1>
+    <p class="sub">Print this code. Scanning it takes the customer to the directions page.</p>
+
+    <div class="modes no-print" role="group" aria-label="QR code target">
+      <button class="mode" type="button" id="mode-site" aria-pressed="true">Website (recommended)</button>
+      <button class="mode" type="button" id="mode-direct" aria-pressed="false">Google Maps direct</button>
+    </div>
+
+    <div class="field no-print">
+      <label for="url">QR code contents</label>
+      <input type="url" id="url" spellcheck="false" autocomplete="off">
+    </div>
+
+    <div class="field no-print">
+      <label for="ecl">Error correction</label>
+      <select id="ecl">
+        <option value="L">L — smallest code</option>
+        <option value="M" selected>M — balanced</option>
+        <option value="Q">Q — tolerant of wear</option>
+        <option value="H">H — most tolerant</option>
+      </select>
+    </div>
+
+    <div class="qr-frame">
+      <canvas id="canvas" aria-label="QR code" role="img"></canvas>
+    </div>
+    <p class="payload" id="payload"></p>
+    <p class="note" id="status" role="status" aria-live="polite"></p>
+
+    <div class="row no-print">
+      <a class="btn" id="download" download="qr-code.png" href="#">Download PNG</a>
+      <button class="btn secondary" id="print" type="button">Print</button>
+    </div>
+
+    <p class="footer-link no-print"><a href="index.html">← Back to the directions page</a></p>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/vendor/qrlite.js"></script>
+<script src="assets/js/qr-page.js"></script>
+</body>
+</html>
