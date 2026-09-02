@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /qr.html
+
+# Replace with your real domain after deploying, e.g.
+# Sitemap: https://your-domain.com/sitemap.xml

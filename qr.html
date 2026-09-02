@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Generator — Tupran Location</title>
+<meta name="description" content="Generate, download and print the QR code that sends customers to the Tupran, Telangana 502334 location page.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a73e8">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="admin">
+
+<main class="panel">
+  <h1>QR Code Generator</h1>
+  <p class="subtitle">Create the printable QR code for this location. Nothing is uploaded — the code is generated in your browser.</p>
+
+  <fieldset class="field fieldset">
+    <legend>QR code destination</legend>
+    <div class="choices">
+      <label class="choice" for="mode-site">
+        <input type="radio" name="mode" id="mode-site" value="site" checked>
+        <span>
+          <span class="choice-title">This website (recommended)</span>
+          <span class="choice-desc">Scan → location page → Google Maps. The destination can be changed later without reprinting.</span>
+        </span>
+      </label>
+      <label class="choice" for="mode-direct">
+        <input type="radio" name="mode" id="mode-direct" value="direct">
+        <span>
+          <span class="choice-title">Google Maps directly</span>
+          <span class="choice-desc">Scan → Google Maps. Fixed forever once printed.</span>
+        </span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="payload">QR code content</label>
+    <input type="url" id="payload" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/">
+    <p class="hint" id="payload-hint">The address printed inside the QR code. Edit it if your site lives on a different domain.</p>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="ecc">Error correction</label>
+      <select id="ecc">
+        <option value="L">L — smallest code (7%)</option>
+        <option value="M" selected>M — recommended (15%)</option>
+        <option value="Q">Q — tolerant (25%)</option>
+        <option value="H">H — most tolerant (30%)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="scale">Download size</label>
+      <select id="scale">
+        <option value="8">Small — screen</option>
+        <option value="16" selected>Medium — flyer</option>
+        <option value="28">Large — poster</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="qr-stage" id="qr-stage">
+    <canvas id="qr-canvas" width="320" height="320" role="img" aria-label="QR code for the location page"></canvas>
+    <p class="qr-caption">Scan for directions<span id="caption-address">Tupran, Telangana 502334</span></p>
+  </div>
+
+  <p class="qr-meta" id="qr-meta"></p>
+  <p class="error" id="qr-error" hidden></p>
+
+  <div class="button-row no-print">
+    <button class="btn btn-primary" id="download-png" type="button">Download PNG</button>
+    <button class="btn btn-secondary" id="download-svg" type="button">Download SVG</button>
+    <button class="btn btn-secondary" id="print-qr" type="button">Print</button>
+  </div>
+
+  <a class="back-link no-print" href="./">← Back to the location page</a>
+</main>
+
+<script src="./assets/js/config.js"></script>
+<script src="./assets/js/vendor/qrcode.js"></script>
+<script src="./assets/js/qr-admin.js"></script>
+</body>
+</html>

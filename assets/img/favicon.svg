@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Location pin">
+  <rect width="64" height="64" rx="14" fill="#1a73e8"/>
+  <path d="M32 54C21 40 16 33 16 27a16 16 0 1 1 32 0c0 6-5 13-16 27z" fill="#fff"/>
+  <circle cx="32" cy="26" r="6.5" fill="#1a73e8"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "Tupran, Telangana 502334 — Directions",
+  "short_name": "Directions",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef2f8",
+  "theme_color": "#1a73e8",
+  "icons": [
+    { "src": "./assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
