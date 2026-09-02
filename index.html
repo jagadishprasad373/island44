@@ -3,326 +3,325 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="theme-color" content="#2563eb">
-  <meta name="description" content="Get directions to Tupran, Telangana 502334 — tap to open in Google Maps.">
-  <!-- Open Graph -->
+  <meta name="theme-color" content="#1C52C4">
+  <meta name="description" content="Get directions to Tupran, Telangana 502334 — tap to open navigation in Google Maps.">
   <meta property="og:title" content="Find Us — Tupran, Telangana">
   <meta property="og:description" content="Tap to get directions to our location in Tupran, Telangana 502334.">
   <meta property="og:type" content="website">
-
-  <title>Tupran, Telangana — Get Directions</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Find Us — Tupran, Telangana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Space+Mono&display=swap">
 
   <style>
-    /* ---- Page shell ---- */
+    /* ── Tokens ── */
+    :root {
+      --ground:      #F7F9FC;
+      --surface:     #FFFFFF;
+      --ink:         #0B1729;
+      --mid:         #68778F;
+      --cobalt:      #1C52C4;
+      --cobalt-w:    #EAF0FF;
+      --ping:        #22C77A;
+      --ping-w:      #EAFAF3;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'Space Mono', 'Courier New', monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ground:   #07101E;
+        --surface:  #0F1C2E;
+        --ink:      #E0E8F5;
+        --mid:      #7D92B0;
+        --cobalt:   #4E7DF5;
+        --cobalt-w: #101E3A;
+        --ping:     #35D88A;
+        --ping-w:   #06201A;
+      }
+    }
+    :root[data-theme="dark"] {
+      --ground:   #07101E;
+      --surface:  #0F1C2E;
+      --ink:      #E0E8F5;
+      --mid:      #7D92B0;
+      --cobalt:   #4E7DF5;
+      --cobalt-w: #101E3A;
+      --ping:     #35D88A;
+      --ping-w:   #06201A;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
+      font-family: var(--font-sans);
+      background: var(--ground);
+      color: var(--ink);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      min-height: 100dvh;
-      padding: 0;
+      padding-bottom: 48px;
     }
 
-    /* ---- Hero map strip ---- */
-    .map-hero {
-      width: 100%;
-      max-width: var(--max-w);
-      height: 220px;
-      background: var(--color-accent-light);
-      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .map-hero svg { width: 100%; height: 100%; }
-
-    /* Pulsing location pin */
-    .pin-ring {
-      animation: pulse 2.2s ease-out infinite;
-    }
-
-    @keyframes pulse {
-      0%   { r: 18; opacity: .8; }
-      60%  { r: 36; opacity: 0; }
-      100% { r: 18; opacity: 0; }
-    }
-
-    /* ---- Card ---- */
+    /* ── Card ── */
     .card {
       width: 100%;
-      max-width: var(--max-w);
-      padding: 32px 28px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      flex: 1;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 0 0 22px 22px;
+      box-shadow:
+        0 0 0 1px rgba(11,23,41,.06),
+        0 4px 32px rgba(11,23,41,.09);
+      overflow: hidden;
     }
 
-    /* ---- Location badge ---- */
-    .loc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--color-green-light);
-      color: var(--color-green);
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .06em;
+    /* ── Chart panel ── */
+    .chart-wrap {
+      position: relative;
+      background: #061630;
+      overflow: hidden;
+      height: 188px;
+    }
+    .chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .chart-label {
+      position: absolute;
+      top: 13px; left: 16px;
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .12em;
+      color: rgba(120,160,230,.55);
       text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 100px;
-      margin-bottom: 20px;
-      width: fit-content;
     }
-
-    .loc-badge .dot {
+    .chart-tag {
+      position: absolute;
+      top: 16px; right: 16px;
       width: 6px; height: 6px;
+      background: #22C77A;
       border-radius: 50%;
-      background: currentColor;
-      animation: blink 1.6s ease-in-out infinite;
+      box-shadow: 0 0 6px #22C77A;
     }
 
+    /* ── SVG ring animation ── */
+    .ring {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .ring-1 { animation: ring-expand 3s ease-out infinite; }
+    .ring-2 { animation: ring-expand 3s ease-out .85s infinite; }
+    .ring-3 { animation: ring-expand 3s ease-out 1.7s  infinite; }
+
+    @keyframes ring-expand {
+      0%   { transform: scale(1);   opacity: .7; }
+      100% { transform: scale(4.5); opacity: 0;  }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-1, .ring-2, .ring-3, .live-dot { animation: none; }
+    }
+
+    /* ── Content ── */
+    .content { padding: 26px 28px 30px; display: flex; flex-direction: column; }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .09em; text-transform: uppercase;
+      color: var(--ping); background: var(--ping-w);
+      padding: 4px 11px 4px 8px;
+      border-radius: 100px; width: fit-content; margin-bottom: 20px;
+    }
+    .live-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: currentColor;
+      animation: blink 1.9s ease-in-out infinite;
+    }
     @keyframes blink {
       0%, 100% { opacity: 1; }
-      50%       { opacity: .35; }
+      50%       { opacity: .25; }
     }
 
-    /* ---- Heading ---- */
-    .location-name {
-      font-size: clamp(1.8rem, 7vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      line-height: 1.1;
-      color: var(--color-text-primary);
-      margin-bottom: 4px;
-    }
-
-    .location-pin { margin-right: 4px; }
-
-    .location-pin-line {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
+    h1 {
+      font-size: clamp(2rem, 8.5vw, 2.7rem);
+      font-weight: 800; line-height: 1.04;
+      letter-spacing: -.03em; color: var(--ink);
+      text-wrap: balance; margin-bottom: 4px;
     }
 
     .pincode {
-      font-size: clamp(1.6rem, 6vw, 2.1rem);
-      font-weight: 700;
-      color: var(--color-accent);
-      letter-spacing: -.01em;
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+      font-weight: 400; color: var(--cobalt);
+      letter-spacing: .04em; margin-bottom: 18px;
     }
 
     .tagline {
-      color: var(--color-text-secondary);
-      font-size: 1rem;
-      margin-top: 14px;
-      margin-bottom: 36px;
-      line-height: 1.55;
+      font-size: .92rem; font-weight: 400;
+      color: var(--mid); line-height: 1.65; margin-bottom: 28px;
     }
 
-    /* ---- Buttons ---- */
     .btn-primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 18px 24px;
-      border-radius: var(--radius-xl);
-      background: var(--color-accent);
-      color: #fff;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: .01em;
-      box-shadow: 0 6px 24px var(--color-shadow-md);
-      margin-bottom: 14px;
-      text-decoration: none;
-      transition: background-color .15s ease, transform .12s ease, box-shadow .12s ease;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 17px 24px;
+      background: var(--cobalt); color: #fff;
+      border: none; border-radius: 13px;
+      font-family: var(--font-sans); font-size: 1rem; font-weight: 700;
+      letter-spacing: .01em; cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(28,82,196,.28);
+      transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+      margin-bottom: 10px;
       -webkit-tap-highlight-color: transparent;
     }
-
     .btn-primary:hover {
-      background: var(--color-accent-dark);
-      box-shadow: 0 8px 28px var(--color-shadow-md);
-      text-decoration: none;
+      background: #1646AC; transform: translateY(-1px);
+      box-shadow: 0 6px 26px rgba(28,82,196,.36);
+      text-decoration: none; color: #fff;
     }
-
-    .btn-primary:active {
-      transform: scale(.975);
-      box-shadow: 0 3px 12px var(--color-shadow);
-    }
-
-    .btn-primary .btn-icon { font-size: 1.3rem; }
+    .btn-primary:active { transform: scale(.976); box-shadow: 0 2px 12px rgba(28,82,196,.22); }
+    .btn-primary:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+    .btn-icon { font-size: 1.15rem; line-height: 1; }
 
     .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: var(--radius-xl);
-      background: var(--color-surface);
-      border: 2px solid var(--color-border);
-      color: var(--color-text-secondary);
-      font-size: .95rem;
-      font-weight: 600;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 20px;
+      background: transparent; border: 1.5px solid rgba(104,119,143,.22);
+      border-radius: 13px;
+      font-family: var(--font-sans); font-size: .88rem; font-weight: 600;
+      color: var(--mid); cursor: pointer; text-decoration: none;
+      transition: border-color .12s, color .12s, background-color .12s;
       -webkit-tap-highlight-color: transparent;
     }
-
     .btn-secondary:hover {
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-      background: var(--color-accent-light);
-      text-decoration: none;
+      border-color: var(--cobalt); color: var(--cobalt);
+      background: var(--cobalt-w); text-decoration: none;
     }
+    .btn-secondary:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 
-    .btn-secondary .gmap-logo {
-      width: 20px; height: 20px;
-      border-radius: 4px;
-      display: inline-block;
-      flex-shrink: 0;
+    .coords {
+      margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid rgba(104,119,143,.14);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+      font-family: var(--font-mono); font-size: .68rem;
+      color: var(--mid); font-variant-numeric: tabular-nums; letter-spacing: .04em;
     }
+    .coords a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+    .coords a:hover { color: var(--cobalt); }
 
-    /* ---- Coords row ---- */
-    .coords-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 28px;
-      color: var(--color-text-secondary);
-      font-size: .78rem;
-      font-variant-numeric: tabular-nums;
+    .trouble {
+      margin-top: 32px; text-align: center;
+      font-size: .72rem; color: var(--mid); opacity: .7;
     }
-
-    .coords-row a {
-      color: inherit;
-      text-decoration: underline dotted;
-    }
-
-    /* ---- Footer ---- */
-    footer {
-      width: 100%;
-      max-width: var(--max-w);
-      padding: 0 28px 28px;
-      text-align: center;
-      color: var(--color-text-secondary);
-      font-size: .75rem;
-    }
-
-    footer a { color: inherit; text-decoration: underline dotted; }
+    .trouble a { color: inherit; text-decoration: underline dotted; }
   </style>
 </head>
 <body>
+  <main>
+    <div class="card">
 
-  <!-- =================== HERO MAP GRAPHIC =================== -->
-  <div class="map-hero" aria-hidden="true">
-    <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <!-- Background -->
-      <rect width="420" height="220" fill="#dbeafe"/>
-      <!-- Grid lines (map feel) -->
-      <line x1="0" y1="55" x2="420" y2="55" stroke="#93c5fd" stroke-width=".5"/>
-      <line x1="0" y1="110" x2="420" y2="110" stroke="#93c5fd" stroke-width=".5"/>
-      <line x1="0" y1="165" x2="420" y2="165" stroke="#93c5fd" stroke-width=".5"/>
-      <line x1="105" y1="0" x2="105" y2="220" stroke="#93c5fd" stroke-width=".5"/>
-      <line x1="210" y1="0" x2="210" y2="220" stroke="#93c5fd" stroke-width=".5"/>
-      <line x1="315" y1="0" x2="315" y2="220" stroke="#93c5fd" stroke-width=".5"/>
-      <!-- Roads -->
-      <path d="M0 110 Q105 90 210 110 Q315 130 420 110" stroke="#93c5fd" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <path d="M0 110 Q105 90 210 110 Q315 130 420 110" stroke="#bfdbfe" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M210 0 Q220 80 210 110 Q200 140 210 220" stroke="#93c5fd" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M210 0 Q220 80 210 110 Q200 140 210 220" stroke="#bfdbfe" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <!-- Accent road -->
-      <path d="M60 0 Q140 55 210 110 Q300 150 380 200" stroke="#93c5fd" stroke-width="4" fill="none" stroke-opacity=".6" stroke-linecap="round"/>
-      <!-- Pulse ring -->
-      <circle class="pin-ring" cx="210" cy="110" r="18" fill="#2563eb" fill-opacity=".18"/>
-      <!-- Pin drop shadow -->
-      <ellipse cx="210" cy="145" rx="10" ry="4" fill="#1d4ed8" fill-opacity=".2"/>
-      <!-- Pin body -->
-      <path d="M210 58 C195 58 182 71 182 86 C182 108 210 142 210 142 C210 142 238 108 238 86 C238 71 225 58 210 58 Z" fill="#2563eb"/>
-      <!-- Pin inner circle -->
-      <circle cx="210" cy="88" r="10" fill="white"/>
-      <!-- Pin tiny dot -->
-      <circle cx="210" cy="88" r="4" fill="#2563eb"/>
-    </svg>
-  </div>
+      <!-- Navigation chart -->
+      <div class="chart-wrap" aria-hidden="true">
+        <svg viewBox="0 0 400 188" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="188" fill="#061630"/>
+          <!-- Grid horizontal -->
+          <line x1="0" y1="18"  x2="400" y2="18"  stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="36"  x2="400" y2="36"  stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="54"  x2="400" y2="54"  stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="72"  x2="400" y2="72"  stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="90"  x2="400" y2="90"  stroke="rgba(255,255,255,.05)" stroke-width=".6"/>
+          <line x1="0" y1="108" x2="400" y2="108" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="126" x2="400" y2="126" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="144" x2="400" y2="144" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="0" y1="162" x2="400" y2="162" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <!-- Grid vertical -->
+          <line x1="40"  y1="0" x2="40"  y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="80"  y1="0" x2="80"  y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="120" y1="0" x2="120" y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="160" y1="0" x2="160" y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="200" y1="0" x2="200" y2="188" stroke="rgba(255,255,255,.05)" stroke-width=".6"/>
+          <line x1="240" y1="0" x2="240" y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="280" y1="0" x2="280" y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="320" y1="0" x2="320" y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <line x1="360" y1="0" x2="360" y2="188" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>
+          <!-- Coordinate texture -->
+          <text x="200" y="96"  text-anchor="middle" dominant-baseline="middle"
+                font-family="'Space Mono',monospace" font-size="52" fill="rgba(70,120,210,.1)" letter-spacing="-1">17.8411° N</text>
+          <text x="200" y="150" text-anchor="middle" dominant-baseline="middle"
+                font-family="'Space Mono',monospace" font-size="52" fill="rgba(70,120,210,.1)" letter-spacing="-1">78.4772° E</text>
+          <!-- Vignette -->
+          <defs>
+            <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+              <stop offset="0%"   stop-color="#061630" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#030D1C" stop-opacity=".72"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="188" fill="url(#vig)"/>
+          <!-- Crosshair -->
+          <line x1="0"   y1="82" x2="400" y2="82"  stroke="rgba(40,90,190,.3)" stroke-width=".75" stroke-dasharray="4 6"/>
+          <line x1="200" y1="0"  x2="200" y2="188" stroke="rgba(40,90,190,.3)" stroke-width=".75" stroke-dasharray="4 6"/>
+          <!-- Rings -->
+          <circle class="ring ring-1" cx="200" cy="82" r="14" fill="none" stroke="#2860D8" stroke-width="1.2"/>
+          <circle class="ring ring-2" cx="200" cy="82" r="14" fill="none" stroke="#2860D8" stroke-width=".9"/>
+          <circle class="ring ring-3" cx="200" cy="82" r="14" fill="none" stroke="#2860D8" stroke-width=".6"/>
+          <!-- Pin -->
+          <circle cx="200" cy="82" r="4.5" fill="white" opacity=".92"/>
+          <circle cx="200" cy="82" r="2"   fill="#1C52C4"/>
+        </svg>
+        <div class="chart-label">GPS · TUPRAN · IN</div>
+        <div class="chart-tag" aria-hidden="true"></div>
+      </div>
 
-  <!-- =================== MAIN CARD =================== -->
-  <main class="card">
+      <!-- Content -->
+      <div class="content">
 
-    <span class="loc-badge">
-      <span class="dot" aria-hidden="true"></span>
-      Live Location
-    </span>
+        <span class="live-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          Location verified
+        </span>
 
-    <h1 class="location-name">
-      <span class="location-pin" aria-hidden="true">📍</span>Tupran,<br>Telangana
-    </h1>
-    <div class="location-pin-line">
-      <span class="pincode">502334</span>
+        <h1>Tupran,<br>Telangana</h1>
+        <div class="pincode">502 334</div>
+        <p class="tagline">Tap below to open navigation to our location.</p>
+
+        <a id="btn-dir" class="btn-primary" href="#" role="button"
+           aria-label="Get directions to Tupran Telangana 502334 in Google Maps">
+          <span class="btn-icon" aria-hidden="true">🗺️</span>
+          Get Directions
+        </a>
+
+        <a id="btn-maps" class="btn-secondary" href="#" role="button"
+           aria-label="Open location in Google Maps">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
+            <circle cx="12" cy="9" r="2.5" fill="white"/>
+          </svg>
+          Open in Google Maps
+        </a>
+
+        <div class="coords">
+          <span>📍</span>
+          <a href="https://www.google.com/maps/place/Tupran,+Telangana+502334"
+             target="_blank" rel="noopener noreferrer">17.8411° N &nbsp;78.4772° E</a>
+          <span style="opacity:.35">·</span>
+          <span>Medak District, Telangana</span>
+        </div>
+
+      </div>
     </div>
 
-    <p class="tagline">
-      Tap below to get directions to our location.
-    </p>
-
-    <!-- Primary CTA -->
-    <a
-      id="btn-directions"
-      class="btn-primary"
-      href="#"
-      role="button"
-      aria-label="Get directions to Tupran Telangana 502334 in Google Maps"
-    >
-      <span class="btn-icon" aria-hidden="true">🗺️</span>
-      Get Directions
-    </a>
-
-    <!-- Secondary option -->
-    <a
-      id="btn-open-maps"
-      class="btn-secondary"
-      href="#"
-      role="button"
-      aria-label="Open location in Google Maps"
-    >
-      <!-- Inline Google Maps "G" logo -->
-      <svg class="gmap-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>
-        <circle cx="12" cy="9" r="2.5" fill="white"/>
-      </svg>
-      Open in Google Maps
-    </a>
-
-    <!-- Coordinates row -->
-    <p class="coords-row">
-      <span aria-hidden="true">🌐</span>
-      <a
-        href="https://www.google.com/maps/place/Tupran,+Telangana+502334"
-        target="_blank"
-        rel="noopener noreferrer"
-      >17.8411° N, 78.4772° E</a>
-      &nbsp;·&nbsp;Tupran, Medak District
+    <p class="trouble">
+      Having trouble?
+      <a href="https://www.google.com/maps/dir//Tupran,+Telangana+502334/@17.8424755,78.4681804,2757m/data=!3m1!1e3!4m18!1m8!3m7!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0!2sTupran,+Telangana+502334!3b1!8m2!3d17.8411095!4d78.4771627!16s%2Fm%2F0gh6q1n!4m8!1m0!1m5!1m1!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0!2m2!1d78.4771627!2d17.8411095!3e9?entry=ttu&g_ep=EgoyMDI2MDgzMC4wIKXMDSoASAFQAw%3D%3D"
+         target="_blank" rel="noopener noreferrer">Open direct link →</a>
     </p>
   </main>
 
-  <!-- =================== FOOTER =================== -->
-  <footer>
-    <p>
-      Having trouble?
-      <a
-        href="https://www.google.com/maps/dir//Tupran,+Telangana+502334/@17.8424755,78.4681804,2757m/data=!3m1!1e3!4m18!1m8!3m7!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0!2sTupran,+Telangana+502334!3b1!8m2!3d17.8411095!4d78.4771627!16s%2Fm%2F0gh6q1n!4m8!1m0!1m5!1m1!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0!2m2!1d78.4771627!2d17.8411095!3e9?entry=ttu&g_ep=EgoyMDI2MDgzMC4wIKXMDSoASAFQAw%3D%3D"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Open direct link</a>
-    </p>
-  </footer>
-
   <script>
-    // Destination Google Maps URL (directions link)
     var MAPS_URL =
       'https://www.google.com/maps/dir//Tupran,+Telangana+502334/@17.8424755,78.4681804,2757m' +
       '/data=!3m1!1e3!4m18!1m8!3m7!1s0x3bcc7a7f20afa74d:0x822f28efd5d00bf0' +
@@ -331,40 +330,31 @@
       '!2m2!1d78.4771627!2d17.8411095!3e9?entry=ttu' +
       '&g_ep=EgoyMDI2MDgzMC4wIKXMDSoASAFQAw%3D%3D';
 
-    // Android deep-link URI for Google Maps app
     var MAPS_INTENT =
       'intent://maps.google.com/maps?daddr=17.8411095,78.4771627' +
       '&q=Tupran,+Telangana+502334&mode=d' +
       '#Intent;scheme=https;package=com.google.android.apps.maps;end';
 
-    function isAndroid() {
-      return /android/i.test(navigator.userAgent);
-    }
+    function isAndroid() { return /android/i.test(navigator.userAgent); }
 
-    function openDirections(e) {
+    function openDir(e) {
       e.preventDefault();
       if (isAndroid()) {
-        // Try to open the Google Maps app via intent; fall back to web URL
-        var start = Date.now();
+        var t0 = Date.now();
         window.location.href = MAPS_INTENT;
         setTimeout(function () {
-          if (Date.now() - start < 2000) {
-            window.location.href = MAPS_URL;
-          }
+          if (Date.now() - t0 < 2000) window.location.href = MAPS_URL;
         }, 1500);
       } else {
-        // iOS, Desktop: direct URL (iOS Safari prompts to open Maps app)
         window.location.href = MAPS_URL;
       }
     }
 
-    function openInMaps(e) {
+    document.getElementById('btn-dir').addEventListener('click', openDir);
+    document.getElementById('btn-maps').addEventListener('click', function(e) {
       e.preventDefault();
       window.open(MAPS_URL, '_blank', 'noopener,noreferrer');
-    }
-
-    document.getElementById('btn-directions').addEventListener('click', openDirections);
-    document.getElementById('btn-open-maps').addEventListener('click', openInMaps);
+    });
   </script>
 </body>
 </html>
